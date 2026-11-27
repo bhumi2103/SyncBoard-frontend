@@ -1,0 +1,153 @@
+.navbar {
+  border-bottom: 1px solid var(--color-border);
+  background: #fff;
+  position: relative;
+}
+
+.navbar__inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+  min-height: 80px;
+  box-sizing: border-box;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__name {
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 32px;
+}
+
+.navbar__links--desktop {
+  justify-self: center;
+}
+
+.navbar__links a {
+  text-decoration: none;
+  color: var(--color-body);
+  font-size: 15px;
+}
+
+.navbar__links a:hover {
+  color: var(--color-ink);
+}
+
+.navbar__link--active {
+  color: var(--color-blue) !important;
+  font-weight: 700;
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-self: end;
+}
+
+.navbar__login {
+  text-decoration: none;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.navbar__login--active {
+  color: var(--color-blue);
+  font-weight: 700;
+}
+
+.navbar__toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--color-ink);
+  justify-self: end;
+}
+
+.navbar__mobile-panel {
+  display: none;
+}
+
+
+@media (max-width: 760px) {
+  .navbar__links--desktop,
+  .navbar__actions--desktop {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__inner {
+    grid-template-columns: 1fr auto;
+  }
+
+  .navbar__mobile-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border-top: 1px solid var(--color-border);
+    background: #fff;
+  }
+
+  .navbar__links--mobile {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .navbar__actions--mobile {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .navbar__actions--mobile .btn {
+    width: 100%;
+  }
+}
+
+.navbar__user {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar__logout {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--color-body);
+}
+
+.navbar__logout:hover {
+  color: var(--color-ink);
+}

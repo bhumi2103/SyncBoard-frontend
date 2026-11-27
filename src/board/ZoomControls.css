@@ -1,0 +1,52 @@
+.zoom-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+}
+
+.zoom-controls button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+}
+
+.zoom-controls button:hover {
+  background: var(--color-surface);
+}
+
+.zoom-controls__value {
+  font-size: 13px;
+  color: var(--color-body);
+  min-width: 38px;
+  text-align: center;
+}
+
+.zoom-controls__divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .zoom-controls {
+    left: 12px;
+    bottom: 124px; /* sits above the tool-options panel */
+    transform: none;
+  }
+}

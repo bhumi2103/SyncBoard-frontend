@@ -1,0 +1,83 @@
+.toolbar {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  max-height: calc(100% - 160px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.toolbar__btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbar__btn:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.toolbar__btn--active {
+  background: var(--color-blue);
+  color: #fff;
+}
+
+.toolbar__btn--active:hover {
+  background: var(--color-blue);
+}
+
+.toolbar__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.toolbar__btn--danger {
+  color: var(--color-error);
+}
+
+.toolbar__divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 6px 4px;
+}
+
+/* Phones: a horizontal, swipeable strip along the top instead of a tall column */
+@media (max-width: 640px) {
+  .toolbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-direction: row;
+    align-items: center;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px;
+  }
+  .toolbar__btn {
+    width: 36px;
+    height: 36px;
+  }
+  .toolbar__divider {
+    width: 1px;
+    height: 22px;
+    margin: 0 6px;
+    flex-shrink: 0;
+  }
+}
